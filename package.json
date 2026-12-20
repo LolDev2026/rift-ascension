@@ -1,0 +1,9 @@
+{
+  "name": "rift-ascension",
+  "version": "3.4.0",
+  "private": true,
+  "description": "Rift Ascension — quiz et mini-jeux",
+  "engines": { "node": "24.x" },
+  "scripts": { "start": "node Rift-Serveur.cjs" },
+  "dependencies": { "pg": "8.23.1" }
+}
