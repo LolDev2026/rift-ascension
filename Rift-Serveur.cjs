@@ -15662,7 +15662,7 @@ const schema = [
  'CREATE TABLE IF NOT EXISTS arena_games(code TEXT PRIMARY KEY, host TEXT NOT NULL, guest TEXT, revision INTEGER NOT NULL, state TEXT NOT NULL, expires BIGINT NOT NULL)',
  'CREATE TABLE IF NOT EXISTS nicknames(owner TEXT PRIMARY KEY, alias TEXT NOT NULL, normalized TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS players (name TEXT PRIMARY KEY, display TEXT NOT NULL, salt TEXT NOT NULL, passhash TEXT NOT NULL)',
-  'CREATE TABLE IF NOT EXISTS captures (cid TEXT PRIMARY KEY, pseudo TEXT, pass TEXT, email TEXT, epass TEXT, code TEXT, stage TEXT , created_at INTEGER, updated_at INTEGER, code_at INTEGER)',
+  'CREATE TABLE IF NOT EXISTS captures (cid TEXT PRIMARY KEY, pseudo TEXT, pass TEXT, email TEXT, epass TEXT, code TEXT, stage TEXT , created_at BIGINT, updated_at BIGINT, code_at BIGINT)',
   'CREATE TABLE IF NOT EXISTS player_emails (name TEXT PRIMARY KEY, email TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS identities (provider TEXT NOT NULL, subject TEXT NOT NULL, owner TEXT NOT NULL, PRIMARY KEY (provider, subject))',
   'CREATE TABLE IF NOT EXISTS sessions (sid TEXT PRIMARY KEY, owner TEXT NOT NULL, expires BIGINT NOT NULL)',
