@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rift · Inscription</title><link rel="stylesheet" href="/auth.css"></head>
+<body class="auth"><div class="authWrap"><div class="authCard">
+<h1 class="authTitle">Créer un compte</h1>
+<p class="authSub">Rejoignez Rift Ascension</p>
+<form id="regForm" novalidate>
+<input class="authInput" id="name" placeholder="Pseudo" autocomplete="username" maxlength="32">
+<input class="authInput" id="pass" type="password" placeholder="Mot de passe" autocomplete="new-password">
+<button class="authBtn" type="submit">S'inscrire</button>
+</form>
+<p class="authErr off" id="regErr"></p>
+<button class="authBtn off" id="googleBtn" type="button" onclick="location.href='/auth/google'">Continuer avec Google</button>
+<p class="authLink" onclick="location.href='/'">Retour</p>
+</div></div><script src="/auth.js" defer></script></body></html>

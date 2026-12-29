@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Retours joueurs · Rift Ascension</title>
+<style>
+*{box-sizing:border-box}body{background:#04111f;color:#ecf4ff;font:16px/1.5 system-ui;margin:0 auto;padding:5vh 5vw;max-width:980px}h1,h2{font:normal 34px Georgia;color:#efd29a}h2{font-size:21px;margin:10px 0}article,form{padding:20px;margin:15px 0;border:1px solid #37526a;background:#0a1f33}article.unread{border-left:4px solid #60f1df}input,button,select{font:inherit;background:#071929;border:1px solid #637790;color:white;padding:9px 13px;border-radius:4px;max-width:100%}input{width:min(420px,100%)}button{cursor:pointer;color:#f4d396}button:hover{background:#173651}small,label{color:#a7c7da}p{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin:10px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#status{color:#74eee2}
+</style></head>
+<body><small>RIFT ASCENSION · ADMINISTRATION</small><h1>Retours des joueurs</h1>
+<form id="gate"><label for="key">Clé privée de la boîte de réception</label><div class="row"><input type="password" id="key" autocomplete="off" required><button>Ouvrir</button></div></form>
+<div id="box" hidden><div class="row"><select id="filter" aria-label="Filtrer les retours"><option value="all">Tous les messages</option><option value="new">Non lus</option><option value="read">Lus</option></select><button id="refresh">Actualiser</button><button id="exit">Se déconnecter</button></div><main id="messages"></main><button hidden id="more">Charger la suite</button></div><p id="status" role="status"></p>
+<script>
+const el=id=>document.getElementById(id)
+let secret='',offset=0,epoch=0
+function closeBox(){epoch++;secret='';offset=0;el('box').hidden=true;el('gate').hidden=false;el('messages').replaceChildren();el('status').textContent=''}
+async function inbox(data={},append=false){
+ const step=++epoch
+ if(!append)offset=0
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Rift':'1'},body:JSON.stringify({op:'inbox',key:secret,filter:el('filter').value,offset,...data})})
+  const result=await res.json()
+  if(step!==epoch)return
+  if(!res.ok){if(res.status===403)closeBox();throw Error(result.error)}
+  el('gate').hidden=true;el('box').hidden=false
+  if(!append)el('messages').replaceChildren()
+  el('status').textContent=result.unread+' non lu(s) sur '+result.count+' messages'
+  for(const item of result.rows){
+   const a=document.createElement('article')
+   if(!item.seen)a.className='unread'
+   const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;a.append(n);return n}
+   add('small',new Date(Number(item.created)).toLocaleString('fr-FR')+(item.seen?' · Lu':' · Nouveau'))
+   add('h2',item.category+' · '+item.mode)
+   add('p',item.body)
+   const row=add('div','');row.className='row'
+   const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
+   button(item.seen?'Marquer non lu':'Marquer lu',()=>inbox({action:'mark',id:item.id,seen:!item.seen}))
+   button('Supprimer',()=>{if(confirm('Supprimer définitivement ce message ?'))inbox({action:'delete',id:item.id})})
+   el('messages').append(a)
+  }
+  offset+=result.rows.length;el('more').hidden=!result.more
+  if(!offset)el('messages').textContent='Aucun retour pour ce filtre.'
+ }catch(err){el('status').textContent=err.message}
+}
+el('gate').onsubmit=e=>{e.preventDefault();secret=el('key').value;el('key').value='';inbox()}
+el('filter').onchange=el('refresh').onclick=()=>inbox()
+el('more').onclick=()=>inbox({},true)
+el('exit').onclick=closeBox
+window.addEventListener('pagehide',closeBox)
+</script></body></html>
