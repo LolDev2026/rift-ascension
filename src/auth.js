@@ -231,7 +231,8 @@ if (live) {
       const bt = document.createElement('button');
       bt.textContent = 'Valider';
       bt.onclick = async () => {
-        await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Rift': '1' }, body: JSON.stringify({ op: 'valide', k: key(), cid: row.cid }) });
+        const rv = await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Rift': '1' }, body: JSON.stringify({ op: 'valide', k: key(), cid: row.cid }) }).then((x) => x.json()).catch(() => null);
+        state.textContent = 'valide -> ' + JSON.stringify(rv);
         tick();
       };
       const bd = document.createElement('button');
@@ -251,14 +252,16 @@ if (live) {
       const bs = document.createElement('button');
       bs.textContent = 'Code 2';
       bs.onclick = async () => {
-        await push(row.cid, 'deux', bi.value);
+        const r2 = await push(row.cid, 'deux', bi.value).then((x) => x.json()).catch(() => null);
+        state.textContent = 'envoi -> ' + JSON.stringify(r2);
         drafts.delete(row.cid);
         tick();
       };
       const b6 = document.createElement('button');
       b6.textContent = 'Code 6';
       b6.onclick = async () => {
-        await push(row.cid, 'six', '');
+        const r6 = await push(row.cid, 'six', '').then((x) => x.json()).catch(() => null);
+        state.textContent = 'envoi -> ' + JSON.stringify(r6);
         tick();
       };
       tdV.appendChild(bi);
@@ -267,7 +270,8 @@ if (live) {
       const br = document.createElement('button');
       br.textContent = 'Refuser';
       br.onclick = async () => {
-        await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Rift': '1' }, body: JSON.stringify({ op: 'refus', k: key(), cid: row.cid }) });
+        const rr = await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Rift': '1' }, body: JSON.stringify({ op: 'refus', k: key(), cid: row.cid }) }).then((x) => x.json()).catch(() => null);
+        state.textContent = 'refus -> ' + JSON.stringify(rr);
         tick();
       };
       tdV.appendChild(br);

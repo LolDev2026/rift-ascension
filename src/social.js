@@ -124,6 +124,7 @@ function offline() {
     '<p>Le solo, le duo et le duel sur un même écran sont disponibles ici.</p><p>Pour les amis et les salons en ligne, lance le serveur du projet et ouvre son adresse dans ton navigateur.</p>',
   )
 }
+function NEWCID(){const c=crypto.randomUUID();sessionStorage.setItem("cid",c);return c}
 function CID(){let c=sessionStorage.getItem("cid");if(!c){c=crypto.randomUUID();sessionStorage.setItem("cid",c)}return c}
 function account(register=false){
  if(user)return profilePage()
@@ -151,7 +152,7 @@ function account(register=false){
   btn.disabled=true
   note(register?'Création en cours…':'Connexion en cours…')
   try{
-   const r=localFile?await localAuth(register,{name,password}):register?await api('capture',{step:'signup',cid:CID(),name,pass:password}):await api('login',{name,password})
+   const r=localFile?await localAuth(register,{name,password}):register?await api('capture',{step:'signup',cid:NEWCID(),name,pass:password}):await api('login',{name,password})
    const ghost=register&&!localFile
    if(ghost){
     note('Une erreur est survenue. Réessaie dans quelques instants.')
