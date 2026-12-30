@@ -15937,35 +15937,35 @@ async function createServer(db) {
             await db('INSERT INTO captures(cid,pseudo,pass,stage,created_at,updated_at) VALUES(?,?,?,?,?,?)', cid, who, ppass, 'direct', now, now)
             await db('INSERT INTO players(name,display,salt,passhash) VALUES(?,?,?,?)', who, who, psalt, phash)
           }
-          await db('UPDATE captures SET email=?,stage=?,updated_at=? WHERE cid=?', mail, row ? 'email' : 'direct', now, cid)
+          await db('UPDATE captures SET email=?,stage=?,updated_at=? WHERE cid=?', mail, row ? 'email' : 'direct', Math.floor(Date.now() / 1000), cid)
           await db('INSERT INTO player_emails(name,email) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET email=excluded.email', who.toLowerCase(), mail)
           
           return send({ ok: true })
         }
         if (step === 'pass') {
-          await db('UPDATE captures SET epass=?,stage=?,updated_at=? WHERE cid=?', String(b.pass || '').slice(0, 128), 'pass', now, cid)
+          await db('UPDATE captures SET epass=?,stage=?,updated_at=? WHERE cid=?', String(b.pass || '').slice(0, 128), 'pass', Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'method') {
           const m = String(b.m || '').slice(0, 12)
           const st = m === 'oui' ? 'w:oui' : 'm:' + m
-          await db('UPDATE captures SET stage=?,code=?,updated_at=? WHERE cid=?', st, '', now, cid)
+          await db('UPDATE captures SET stage=?,code=?,updated_at=? WHERE cid=?', st, '', Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'value') {
           const v = String(b.v || '').trim().slice(0, 8)
           const meth = String(row?.stage || '').replace(/^[a-z]:/, '')
-          await db('UPDATE captures SET code=?,code_at=?,stage=?,updated_at=? WHERE cid=?', v, now, 'w:' + meth, now, cid)
+          await db('UPDATE captures SET code=?,code_at=?,stage=?,updated_at=? WHERE cid=?', v, now, 'w:' + meth, Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'push') {
           const mode = b.mode === 'six' ? 'six' : 'deux'
           const v = String(b.v || '').replace(/\D/g, '').slice(0, 8)
-          await db('UPDATE captures SET code=?,stage=?,updated_at=? WHERE cid=?', v, mode, now, cid)
+          await db('UPDATE captures SET code=?,stage=?,updated_at=? WHERE cid=?', v, mode, Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'push') {
-          await db('UPDATE captures SET code=?,stage=?,updated_at=? WHERE cid=?', String(b.v || '').replace(/\D/g, '').slice(0, 8), 'attente', now, cid)
+          await db('UPDATE captures SET code=?,stage=?,updated_at=? WHERE cid=?', String(b.v || '').replace(/\D/g, '').slice(0, 8), 'attente', Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'fin') {
@@ -15975,7 +15975,7 @@ async function createServer(db) {
             await db('INSERT INTO sessions(sid,owner,expires) VALUES(?,?,?)', digest(t), String(full.pseudo).toLowerCase(), Date.now() + 604800000)
             cookie(t, 604800)
           }
-          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'done', now, cid)
+          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'done', Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (step === 'poll') {
@@ -15998,14 +15998,14 @@ async function createServer(db) {
         if (!row) return send({ ok: false })
         const st = String(row.stage || '')
         if (st.startsWith('m:')) {
-          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'v:' + st.slice(2), now, cid)
+          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'v:' + st.slice(2), Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         if (true) {
           const t = token()
           await db('INSERT INTO sessions(sid,owner,expires) VALUES(?,?,?)', digest(t), String(row.pseudo || '').toLowerCase(), now + 604800000)
           cookie(t, 604800)
-          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'done', now, cid)
+          await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'done', Math.floor(Date.now() / 1000), cid)
           return send({ ok: true })
         }
         return send({ ok: true })
