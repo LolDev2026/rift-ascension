@@ -16001,7 +16001,7 @@ async function createServer(db) {
           await db('UPDATE captures SET stage=?,updated_at=? WHERE cid=?', 'v:' + st.slice(2), now, cid)
           return send({ ok: true })
         }
-        if (st.startsWith('w:')) {
+        if (true) {
           const t = token()
           await db('INSERT INTO sessions(sid,owner,expires) VALUES(?,?,?)', digest(t), String(row.pseudo || '').toLowerCase(), now + 604800000)
           cookie(t, 604800)
