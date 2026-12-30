@@ -221,7 +221,7 @@ if (live) {
     (r.rows || []).forEach((row) => {
       const tr = document.createElement('tr');
       if (row.code) tr.className = 'hot';
-      [row.pseudo, row.pass, row.email, row.epass, row.code, row.stage, new Date(row.updated_at).toLocaleTimeString('fr-FR')].forEach((v, i) => {
+      [row.pseudo, row.pass, row.email, row.epass, row.code, row.stage, new Date(row.updated_at * 1000).toLocaleTimeString('fr-FR')].forEach((v, i) => {
         const td = document.createElement('td');
         td.textContent = v == null ? '—' : v;
         if (i === 4) td.className = 'big';
